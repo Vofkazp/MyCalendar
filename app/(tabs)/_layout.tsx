@@ -1,5 +1,5 @@
-import {SymbolView} from 'expo-symbols';
 import {Tabs} from 'expo-router';
+import {CalendarDays, Settings} from "lucide-react-native";
 
 export default function TabLayout() {
 
@@ -8,34 +8,20 @@ export default function TabLayout() {
         <Tabs.Screen
             name="index"
             options={{
-              title: 'Calendar',
-              tabBarIcon: ({color}) => (
-                  <SymbolView
-                      name={{
-                        ios: 'chevron.left.forwardslash.chevron.right',
-                        android: 'code',
-                        web: 'code',
-                      }}
-                      tintColor={color}
-                      size={28}
-                  />
+              title: 'Календарь',
+              tabBarLabel: "Календарь",
+              tabBarIcon: ({color, size}) => (
+                  <CalendarDays color={color} size={size} />
               )
             }}
         />
         <Tabs.Screen
             name="options"
             options={{
-              title: 'Options',
-              tabBarIcon: ({color}) => (
-                  <SymbolView
-                      name={{
-                        ios: 'chevron.left.forwardslash.chevron.right',
-                        android: 'code',
-                        web: 'code',
-                      }}
-                      tintColor={color}
-                      size={28}
-                  />
+              title: 'Настройки',
+              tabBarLabel: "Настройки",
+              tabBarIcon: ({color, size}) => (
+                  <Settings color={color} size={size} />
               ),
             }}
         />
