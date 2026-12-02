@@ -73,7 +73,7 @@ export default function TabCalendar() {
       setRateList([]);
       return;
     }
-    const result = recordsArray.reduce<Record<string, {count: number, color: string}>>((state, item) => {
+    const result = recordsArray.reduce<Record<string, { count: number, color: string }>>((state, item) => {
       const prices = item.ratePrice.includes("/")
           ? item.ratePrice.split("/")
           : [item.ratePrice];
@@ -96,14 +96,20 @@ export default function TabCalendar() {
     return {rate, sum, days, color};
   }
 
+  console.log(typeof rateList[0].rate)
+
   return (
       <View style={styles.container}>
         <Calendar recordList={records} currentData={setMonth} selectedDay={selected}/>
         <View style={styles.rateBlock}>
           {rateList.map((item, i) =>
               <View key={i} style={[styles.row, {backgroundColor: item.color}]}>
-                <Text style={styles.nameRate}>{item.rate.toLocaleString('ru-RU')}-ка ({item.days} дней) - </Text>
-                <Text style={styles.priceRate}>{item.sum.toLocaleString('ru-RU')}</Text>
+                {item.rate === 0 ?
+                    <Text style={styles.nameRate}>Отпуск - {item.days} дней</Text> :
+                    <>
+                      <Text style={styles.nameRate}>{item.rate.toLocaleString('ru-RU')}-ка ({item.days} дней) - </Text>
+                      <Text style={styles.priceRate}>{item.sum.toLocaleString('ru-RU')}</Text>
+                    </>}
               </View>
           )}
         </View>

@@ -104,7 +104,11 @@ export default function Calendar({recordList, currentData, selectedDay}: {
                       {day.day}
                     </Text>
                     {day.record &&
-                        <Text style={[styles.dayRecord, {backgroundColor: day.record.color}]}>
+                        <Text
+                            numberOfLines={1}
+                            ellipsizeMode="tail"
+                            style={[styles.dayRecord, {backgroundColor: day.record.color}]}
+                        >
                           {day.record.name}
                         </Text>
                     }
