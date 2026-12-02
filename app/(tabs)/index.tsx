@@ -96,8 +96,6 @@ export default function TabCalendar() {
     return {rate, sum, days, color};
   }
 
-  console.log(typeof rateList[0].rate)
-
   return (
       <View style={styles.container}>
         <Calendar recordList={records} currentData={setMonth} selectedDay={selected}/>
